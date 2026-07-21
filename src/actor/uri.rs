@@ -7,54 +7,35 @@ use std::{
 pub struct ActorPath(Arc<str>);
 
 impl ActorPath {
-    pub fn new(path: &str) -> Self {
-        ActorPath(Arc::from(path))
-    }
+    pub fn new(path: &str) -> Self { panic!("STUB: not implemented") }
 }
 
 impl PartialEq for ActorPath {
-    fn eq(&self, other: &ActorPath) -> bool {
-        self.0 == other.0
-    }
+    fn eq(&self, other: &ActorPath) -> bool { panic!("STUB: not implemented") }
 }
 
 impl PartialEq<str> for ActorPath {
-    fn eq(&self, other: &str) -> bool {
-        *self.0 == *other
-    }
+    fn eq(&self, other: &str) -> bool { panic!("STUB: not implemented") }
 }
 
 impl Eq for ActorPath {}
 
 impl Hash for ActorPath {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.0.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { panic!("STUB: not implemented") }
 }
 
 impl fmt::Display for ActorPath {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { panic!("STUB: not implemented") }
 }
 
 impl fmt::Debug for ActorPath {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{:?}", self.0)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { panic!("STUB: not implemented") }
 }
 
 impl Clone for ActorPath {
-    fn clone(&self) -> Self {
-        ActorPath(self.0.clone())
-    }
+    fn clone(&self) -> Self { panic!("STUB: not implemented") }
 }
 
-/// An `ActorUri` represents the location of an actor, including the
-/// path and actor system host.
-///
-/// Note: `host` is currently unused but will be utilized when
-/// networking and clustering are introduced.
 #[derive(Clone)]
 pub struct ActorUri {
     pub name: Arc<str>,
@@ -63,27 +44,19 @@ pub struct ActorUri {
 }
 
 impl PartialEq for ActorUri {
-    fn eq(&self, other: &ActorUri) -> bool {
-        self.path == other.path
-    }
+    fn eq(&self, other: &ActorUri) -> bool { panic!("STUB: not implemented") }
 }
 
 impl Eq for ActorUri {}
 
 impl Hash for ActorUri {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        self.path.hash(state);
-    }
+    fn hash<H: Hasher>(&self, state: &mut H) { panic!("STUB: not implemented") }
 }
 
 impl fmt::Display for ActorUri {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", self.path)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { panic!("STUB: not implemented") }
 }
 
 impl fmt::Debug for ActorUri {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}://{}", self.host, self.path)
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { panic!("STUB: not implemented") }
 }

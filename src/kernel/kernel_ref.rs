@@ -18,30 +18,15 @@ pub struct KernelRef {
 }
 
 impl KernelRef {
-    pub(crate) fn schedule(&self, sys: &ActorSystem) {
-        self.send(KernelMsg::RunActor, sys);
-    }
+    pub(crate) fn schedule(&self, sys: &ActorSystem) { panic!("STUB: not implemented") }
 
-    pub(crate) fn restart(&self, sys: &ActorSystem) {
-        self.send(KernelMsg::RestartActor, sys);
-    }
+    pub(crate) fn restart(&self, sys: &ActorSystem) { panic!("STUB: not implemented") }
 
-    pub(crate) fn terminate(&self, sys: &ActorSystem) {
-        self.send(KernelMsg::TerminateActor, sys);
-    }
+    pub(crate) fn terminate(&self, sys: &ActorSystem) { panic!("STUB: not implemented") }
 
-    pub(crate) fn sys_init(&self, sys: &ActorSystem) {
-        self.send(KernelMsg::Sys(sys.clone()), sys);
-    }
+    pub(crate) fn sys_init(&self, sys: &ActorSystem) { panic!("STUB: not implemented") }
 
-    fn send(&self, msg: KernelMsg, sys: &ActorSystem) {
-        let mut tx = self.tx.clone();
-        sys.exec
-            .spawn(async move {
-                drop(tx.send(msg).await);
-            })
-            .unwrap();
-    }
+    fn send(&self, msg: KernelMsg, sys: &ActorSystem) { panic!("STUB: not implemented") }
 }
 
 pub fn dispatch<Msg>(
@@ -52,19 +37,7 @@ pub fn dispatch<Msg>(
 ) -> MsgResult<Envelope<Msg>>
 where
     Msg: Message,
-{
-    match mbox.try_enqueue(msg) {
-        Ok(_) => {
-            if !mbox.is_scheduled() {
-                mbox.set_scheduled(true);
-                kernel.schedule(sys);
-            }
-
-            Ok(())
-        }
-        Err(e) => Err(MsgError::new(e.msg)),
-    }
-}
+{ panic!("STUB: not implemented") }
 
 pub fn dispatch_any(
     msg: &mut AnyMessage,
@@ -72,14 +45,7 @@ pub fn dispatch_any(
     mbox: &Arc<dyn AnySender>,
     kernel: &KernelRef,
     sys: &ActorSystem,
-) -> Result<(), AnyEnqueueError> {
-    mbox.try_any_enqueue(msg, sender).map(|_| {
-        if !mbox.is_sched() {
-            mbox.set_sched(true);
-            kernel.schedule(sys);
-        }
-    })
-}
+) -> Result<(), AnyEnqueueError> { panic!("STUB: not implemented") }
 
 unsafe impl Send for KernelRef {}
 unsafe impl Sync for KernelRef {}

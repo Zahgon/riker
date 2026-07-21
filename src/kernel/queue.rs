@@ -5,22 +5,7 @@ use std::sync::{
 
 use crate::{Envelope, Message};
 
-pub fn queue<Msg: Message>() -> (QueueWriter<Msg>, QueueReader<Msg>) {
-    let (tx, rx) = channel::<Envelope<Msg>>();
-
-    let qw = QueueWriter { tx };
-
-    let qr = QueueReaderInner {
-        rx,
-        next_item: None,
-    };
-
-    let qr = QueueReader {
-        inner: Mutex::new(qr),
-    };
-
-    (qw, qr)
-}
+pub fn queue<Msg: Message>() -> (QueueWriter<Msg>, QueueReader<Msg>) { panic!("STUB: not implemented") }
 
 #[derive(Clone)]
 pub struct QueueWriter<Msg: Message> {
@@ -28,12 +13,7 @@ pub struct QueueWriter<Msg: Message> {
 }
 
 impl<Msg: Message> QueueWriter<Msg> {
-    pub fn try_enqueue(&self, msg: Envelope<Msg>) -> EnqueueResult<Msg> {
-        self.tx
-            .send(msg)
-            .map(|_| ())
-            .map_err(|e| EnqueueError { msg: e.0 })
-    }
+    pub fn try_enqueue(&self, msg: Envelope<Msg>) -> EnqueueResult<Msg> { panic!("STUB: not implemented") }
 }
 
 pub struct QueueReader<Msg: Message> {
@@ -47,36 +27,11 @@ struct QueueReaderInner<Msg: Message> {
 
 impl<Msg: Message> QueueReader<Msg> {
     #[allow(dead_code)]
-    pub fn dequeue(&self) -> Envelope<Msg> {
-        let mut inner = self.inner.lock().unwrap();
-        if let Some(item) = inner.next_item.take() {
-            item
-        } else {
-            inner.rx.recv().unwrap()
-        }
-    }
+    pub fn dequeue(&self) -> Envelope<Msg> { panic!("STUB: not implemented") }
 
-    pub fn try_dequeue(&self) -> DequeueResult<Envelope<Msg>> {
-        let mut inner = self.inner.lock().unwrap();
-        if let Some(item) = inner.next_item.take() {
-            Ok(item)
-        } else {
-            inner.rx.try_recv().map_err(|_| QueueEmpty)
-        }
-    }
+    pub fn try_dequeue(&self) -> DequeueResult<Envelope<Msg>> { panic!("STUB: not implemented") }
 
-    pub fn has_msgs(&self) -> bool {
-        let mut inner = self.inner.lock().unwrap();
-        inner.next_item.is_some() || {
-            match inner.rx.try_recv() {
-                Ok(item) => {
-                    inner.next_item = Some(item);
-                    true
-                }
-                Err(_) => false,
-            }
-        }
-    }
+    pub fn has_msgs(&self) -> bool { panic!("STUB: not implemented") }
 }
 
 #[derive(Clone, Debug)]

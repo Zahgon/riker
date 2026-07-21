@@ -5,7 +5,6 @@ use std::fmt;
 
 use crate::actor::BasicActorRef;
 
-// Public riker::system API (plus the pub data types in this file)
 pub use self::timer::{BasicTimer, ScheduleId, Timer};
 
 #[derive(Clone, Debug)]
@@ -25,27 +24,21 @@ pub enum SystemCmd {
 }
 
 impl Into<SystemMsg> for SystemCmd {
-    fn into(self) -> SystemMsg {
-        SystemMsg::Command(self)
-    }
+    fn into(self) -> SystemMsg { panic!("STUB: not implemented") }
 }
 
 #[derive(Clone, Debug)]
 pub enum SystemEvent {
-    /// An actor was terminated
+    
     ActorCreated(ActorCreated),
 
-    /// An actor was restarted
     ActorRestarted(ActorRestarted),
 
-    /// An actor was started
     ActorTerminated(ActorTerminated),
 }
 
 impl Into<SystemMsg> for SystemEvent {
-    fn into(self) -> SystemMsg {
-        SystemMsg::Event(self)
-    }
+    fn into(self) -> SystemMsg { panic!("STUB: not implemented") }
 }
 
 #[derive(Clone, Debug)]
@@ -64,39 +57,27 @@ pub struct ActorTerminated {
 }
 
 impl Into<SystemEvent> for ActorCreated {
-    fn into(self) -> SystemEvent {
-        SystemEvent::ActorCreated(self)
-    }
+    fn into(self) -> SystemEvent { panic!("STUB: not implemented") }
 }
 
 impl Into<SystemEvent> for ActorRestarted {
-    fn into(self) -> SystemEvent {
-        SystemEvent::ActorRestarted(self)
-    }
+    fn into(self) -> SystemEvent { panic!("STUB: not implemented") }
 }
 
 impl Into<SystemEvent> for ActorTerminated {
-    fn into(self) -> SystemEvent {
-        SystemEvent::ActorTerminated(self)
-    }
+    fn into(self) -> SystemEvent { panic!("STUB: not implemented") }
 }
 
 impl Into<SystemMsg> for ActorCreated {
-    fn into(self) -> SystemMsg {
-        SystemMsg::Event(SystemEvent::ActorCreated(self))
-    }
+    fn into(self) -> SystemMsg { panic!("STUB: not implemented") }
 }
 
 impl Into<SystemMsg> for ActorRestarted {
-    fn into(self) -> SystemMsg {
-        SystemMsg::Event(SystemEvent::ActorRestarted(self))
-    }
+    fn into(self) -> SystemMsg { panic!("STUB: not implemented") }
 }
 
 impl Into<SystemMsg> for ActorTerminated {
-    fn into(self) -> SystemMsg {
-        SystemMsg::Event(SystemEvent::ActorTerminated(self))
-    }
+    fn into(self) -> SystemMsg { panic!("STUB: not implemented") }
 }
 
 #[derive(Clone, Debug)]
@@ -112,24 +93,11 @@ pub enum SystemError {
 }
 
 impl fmt::Display for SystemError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            SystemError::ModuleFailed(ref m) => f.write_str(&format!(
-                "Failed to create actor system. Cause: Sub module failed to start ({})",
-                m
-            )),
-            SystemError::InvalidName(ref name) => f.write_str(&format!(
-                "Failed to create actor system. Cause: Invalid actor system name ({})",
-                name
-            )),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { panic!("STUB: not implemented") }
 }
 
 impl fmt::Debug for SystemError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str(&self.to_string())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { panic!("STUB: not implemented") }
 }
 use std::{
     ops::Deref,
@@ -160,9 +128,6 @@ use crate::{
 };
 use slog::{debug, Logger};
 
-// 0. error results on any
-// 1. visibility
-
 pub struct ProtoSystem {
     id: Uuid,
     name: String,
@@ -181,84 +146,37 @@ pub struct SystemBuilder {
 }
 
 impl SystemBuilder {
-    pub fn new() -> Self {
-        SystemBuilder::default()
-    }
+    pub fn new() -> Self { panic!("STUB: not implemented") }
 
-    pub fn create(self) -> Result<ActorSystem, SystemError> {
-        let name = self.name.unwrap_or_else(|| "riker".to_string());
-        let cfg = self.cfg.unwrap_or_else(load_config);
-        let exec = self.exec.unwrap_or_else(|| default_exec(&cfg));
-        let log = self
-            .log
-            .map(|log| LoggingSystem::new(log, None))
-            .unwrap_or_else(|| default_log(&cfg));
+    pub fn create(self) -> Result<ActorSystem, SystemError> { panic!("STUB: not implemented") }
 
-        ActorSystem::create(name.as_ref(), exec, log, cfg)
-    }
+    pub fn name(self, name: &str) -> Self { panic!("STUB: not implemented") }
 
-    pub fn name(self, name: &str) -> Self {
-        SystemBuilder {
-            name: Some(name.to_string()),
-            ..self
-        }
-    }
+    pub fn cfg(self, cfg: Config) -> Self { panic!("STUB: not implemented") }
 
-    pub fn cfg(self, cfg: Config) -> Self {
-        SystemBuilder {
-            cfg: Some(cfg),
-            ..self
-        }
-    }
+    pub fn exec(self, exec: ThreadPool) -> Self { panic!("STUB: not implemented") }
 
-    pub fn exec(self, exec: ThreadPool) -> Self {
-        SystemBuilder {
-            exec: Some(exec),
-            ..self
-        }
-    }
-
-    pub fn log(self, log: Logger) -> Self {
-        SystemBuilder {
-            log: Some(log),
-            ..self
-        }
-    }
+    pub fn log(self, log: Logger) -> Self { panic!("STUB: not implemented") }
 }
 
-/// Holds fields related to logging system.
 #[derive(Clone)]
 pub struct LoggingSystem {
-    /// Logger
+    
     log: Logger,
-    /// Global logger guard
+    
     global_logger_guard: Option<GlobalLoggerGuard>,
 }
 
 impl LoggingSystem {
-    pub(crate) fn new(log: Logger, global_logger_guard: Option<GlobalLoggerGuard>) -> Self {
-        Self {
-            log,
-            global_logger_guard,
-        }
-    }
+    pub(crate) fn new(log: Logger, global_logger_guard: Option<GlobalLoggerGuard>) -> Self { panic!("STUB: not implemented") }
 }
 
 impl Deref for LoggingSystem {
     type Target = Logger;
 
-    fn deref(&self) -> &Self::Target {
-        &self.log
-    }
+    fn deref(&self) -> &Self::Target { panic!("STUB: not implemented") }
 }
 
-/// The actor runtime and common services coordinator
-///
-/// The `ActorSystem` provides a runtime on which actors are executed.
-/// It also provides common services such as channels and scheduling.
-/// The `ActorSystem` is the heart of a Riker application,
-/// starting several threads when it is created. Create only one instance
-/// of `ActorSystem` per application.
 #[allow(dead_code)]
 #[derive(Clone)]
 pub struct ActorSystem {
@@ -273,202 +191,53 @@ pub struct ActorSystem {
 }
 
 impl ActorSystem {
-    /// Create a new `ActorSystem` instance
-    ///
-    /// Requires a type that implements the `Model` trait.
-    pub fn new() -> Result<ActorSystem, SystemError> {
-        let cfg = load_config();
-        let exec = default_exec(&cfg);
-        let log = default_log(&cfg);
+    
+    pub fn new() -> Result<ActorSystem, SystemError> { panic!("STUB: not implemented") }
 
-        ActorSystem::create("riker", exec, log, cfg)
-    }
+    pub fn with_name(name: &str) -> Result<ActorSystem, SystemError> { panic!("STUB: not implemented") }
 
-    /// Create a new `ActorSystem` instance with provided name
-    ///
-    /// Requires a type that implements the `Model` trait.
-    pub fn with_name(name: &str) -> Result<ActorSystem, SystemError> {
-        let cfg = load_config();
-        let exec = default_exec(&cfg);
-        let log = default_log(&cfg);
-
-        ActorSystem::create(name, exec, log, cfg)
-    }
-
-    /// Create a new `ActorSystem` instance bypassing default config behavior
-    pub fn with_config(name: &str, cfg: Config) -> Result<ActorSystem, SystemError> {
-        let exec = default_exec(&cfg);
-        let log = default_log(&cfg);
-
-        ActorSystem::create(name, exec, log, cfg)
-    }
+    pub fn with_config(name: &str, cfg: Config) -> Result<ActorSystem, SystemError> { panic!("STUB: not implemented") }
 
     fn create(
         name: &str,
         exec: ThreadPool,
         log: LoggingSystem,
         cfg: Config,
-    ) -> Result<ActorSystem, SystemError> {
-        validate_name(name).map_err(|_| SystemError::InvalidName(name.into()))?;
-        // Process Configuration
-        let debug = cfg.get_bool("debug").unwrap();
+    ) -> Result<ActorSystem, SystemError> { panic!("STUB: not implemented") }
 
-        // Until the logger has started, use println
-        if debug {
-            debug!(log, "Starting actor system: System[{}]", name);
-        }
+    fn complete_start(&self) { panic!("STUB: not implemented") }
 
-        let prov = Provider::new(log.clone());
-        let timer = BasicTimer::start(&cfg);
+    pub fn start_date(&self) -> &DateTime<Utc> { panic!("STUB: not implemented") }
 
-        // 1. create proto system
-        let proto = ProtoSystem {
-            id: Uuid::new_v4(),
-            name: name.to_string(),
-            host: Arc::from("localhost"),
-            config: cfg.clone(),
-            sys_settings: SystemSettings::from(&cfg),
-            started_at: Utc::now(),
-        };
+    pub fn uptime(&self) -> u64 { panic!("STUB: not implemented") }
 
-        // 2. create uninitialized system
-        let mut sys = ActorSystem {
-            proto: Arc::new(proto),
-            debug,
-            exec,
-            log,
-            // event_store: None,
-            timer,
-            sys_channels: None,
-            sys_actors: None,
-            provider: prov.clone(),
-        };
+    pub fn host(&self) -> Arc<str> { panic!("STUB: not implemented") }
 
-        // 3. create initial actor hierarchy
-        let sys_actors = create_root(&sys);
-        sys.sys_actors = Some(sys_actors);
+    pub fn id(&self) -> Uuid { panic!("STUB: not implemented") }
 
-        // 4. start system channels
-        sys.sys_channels = Some(sys_channels(&prov, &sys)?);
+    pub fn name(&self) -> String { panic!("STUB: not implemented") }
 
-        // 5. start dead letter logger
-        let _dl_logger = sys_actor_of_args::<DeadLetterLogger, _>(
-            &prov,
-            &sys,
-            "dl_logger",
-            (sys.dead_letters().clone(), sys.log()),
-        )?;
+    pub fn print_tree(&self) { panic!("STUB: not implemented") }
 
-        sys.complete_start();
-
-        debug!(sys.log, "Actor system [{}] [{}] started", sys.id(), name);
-
-        Ok(sys)
-    }
-
-    fn complete_start(&self) {
-        self.sys_actors.as_ref().unwrap().user.sys_init(self);
-    }
-
-    /// Returns the system start date
-    pub fn start_date(&self) -> &DateTime<Utc> {
-        &self.proto.started_at
-    }
-
-    /// Returns the number of seconds since the system started
-    pub fn uptime(&self) -> u64 {
-        let now = Utc::now();
-        now.time()
-            .signed_duration_since(self.start_date().time())
-            .num_seconds() as u64
-    }
-
-    /// Returns the hostname used when the system started
-    ///
-    /// The host is used in actor addressing.
-    ///
-    /// Currently not used, but will be once system clustering is introduced.
-    pub fn host(&self) -> Arc<str> {
-        self.proto.host.clone()
-    }
-
-    /// Returns the UUID assigned to the system
-    pub fn id(&self) -> Uuid {
-        self.proto.id
-    }
-
-    /// Returns the name of the system
-    pub fn name(&self) -> String {
-        self.proto.name.clone()
-    }
-
-    pub fn print_tree(&self) {
-        fn print_node(sys: &ActorSystem, node: &BasicActorRef, indent: &str) {
-            if node.is_root() {
-                println!("{}", sys.name());
-
-                for actor in node.children() {
-                    print_node(sys, &actor, "");
-                }
-            } else {
-                println!("{}└─ {}", indent, node.name());
-
-                for actor in node.children() {
-                    print_node(sys, &actor, &(indent.to_string() + "   "));
-                }
-            }
-        }
-
-        let root = &self.sys_actors.as_ref().unwrap().root;
-        print_node(self, &root, "");
-    }
-
-    /// Returns the system root's actor reference
     #[allow(dead_code)]
-    fn root(&self) -> &BasicActorRef {
-        &self.sys_actors.as_ref().unwrap().root
-    }
+    fn root(&self) -> &BasicActorRef { panic!("STUB: not implemented") }
 
-    /// Returns the user root actor reference
-    pub fn user_root(&self) -> &BasicActorRef {
-        &self.sys_actors.as_ref().unwrap().user
-    }
+    pub fn user_root(&self) -> &BasicActorRef { panic!("STUB: not implemented") }
 
-    /// Returns the system root actor reference
-    pub fn sys_root(&self) -> &BasicActorRef {
-        &self.sys_actors.as_ref().unwrap().sysm
-    }
+    pub fn sys_root(&self) -> &BasicActorRef { panic!("STUB: not implemented") }
 
-    /// Reutrns the temp root actor reference
-    pub fn temp_root(&self) -> &BasicActorRef {
-        &self.sys_actors.as_ref().unwrap().temp
-    }
+    pub fn temp_root(&self) -> &BasicActorRef { panic!("STUB: not implemented") }
 
-    /// Returns a reference to the system events channel
-    pub fn sys_events(&self) -> &ActorRef<ChannelMsg<SystemEvent>> {
-        &self.sys_channels.as_ref().unwrap().sys_events
-    }
+    pub fn sys_events(&self) -> &ActorRef<ChannelMsg<SystemEvent>> { panic!("STUB: not implemented") }
 
-    /// Returns a reference to the dead letters channel
-    pub fn dead_letters(&self) -> &ActorRef<DLChannelMsg> {
-        &self.sys_channels.as_ref().unwrap().dead_letters
-    }
+    pub fn dead_letters(&self) -> &ActorRef<DLChannelMsg> { panic!("STUB: not implemented") }
 
-    pub fn publish_event(&self, evt: SystemEvent) {
-        let topic = Topic::from(&evt);
-        self.sys_events().tell(Publish { topic, msg: evt }, None);
-    }
+    pub fn publish_event(&self, evt: SystemEvent) { panic!("STUB: not implemented") }
 
-    /// Returns the `Config` used by the system
-    pub fn config(&self) -> &Config {
-        &self.proto.config
-    }
+    pub fn config(&self) -> &Config { panic!("STUB: not implemented") }
 
-    pub(crate) fn sys_settings(&self) -> &SystemSettings {
-        &self.proto.sys_settings
-    }
+    pub(crate) fn sys_settings(&self) -> &SystemSettings { panic!("STUB: not implemented") }
 
-    /// Create an actor under the system root
     pub fn sys_actor_of_props<A>(
         &self,
         name: &str,
@@ -476,18 +245,12 @@ impl ActorSystem {
     ) -> Result<ActorRef<A::Msg>, CreateError>
     where
         A: Actor,
-    {
-        self.provider
-            .create_actor(props, name, &self.sys_root(), self)
-    }
+    { panic!("STUB: not implemented") }
 
     pub fn sys_actor_of<A>(&self, name: &str) -> Result<ActorRef<<A as Actor>::Msg>, CreateError>
     where
         A: ActorFactory,
-    {
-        self.provider
-            .create_actor(Props::new::<A>(), name, &self.sys_root(), self)
-    }
+    { panic!("STUB: not implemented") }
 
     pub fn sys_actor_of_args<A, Args>(
         &self,
@@ -497,31 +260,12 @@ impl ActorSystem {
     where
         Args: ActorArgs,
         A: ActorFactoryArgs<Args>,
-    {
-        self.provider
-            .create_actor(Props::new_args::<A, _>(args), name, &self.sys_root(), self)
-    }
+    { panic!("STUB: not implemented") }
 
     #[inline]
-    pub fn log(&self) -> LoggingSystem {
-        self.log.clone()
-    }
+    pub fn log(&self) -> LoggingSystem { panic!("STUB: not implemented") }
 
-    /// Shutdown the actor system
-    ///
-    /// Attempts a graceful shutdown of the system and all actors.
-    /// Actors will receive a stop message, executing `actor.post_stop`.
-    ///
-    /// Does not block. Returns a future which is completed when all
-    /// actors have successfully stopped.
-    pub fn shutdown(&self) -> Shutdown {
-        let (tx, rx) = oneshot::channel::<()>();
-        let tx = Arc::new(Mutex::new(Some(tx)));
-
-        self.tmp_actor_of_args::<ShutdownActor, _>(tx).unwrap();
-
-        rx
-    }
+    pub fn shutdown(&self) -> Shutdown { panic!("STUB: not implemented") }
 }
 
 unsafe impl Send for ActorSystem {}
@@ -535,18 +279,12 @@ impl ActorRefFactory for ActorSystem {
     ) -> Result<ActorRef<A::Msg>, CreateError>
     where
         A: Actor,
-    {
-        self.provider
-            .create_actor(props, name, &self.user_root(), self)
-    }
+    { panic!("STUB: not implemented") }
 
     fn actor_of<A>(&self, name: &str) -> Result<ActorRef<<A as Actor>::Msg>, CreateError>
     where
         A: ActorFactory,
-    {
-        self.provider
-            .create_actor(Props::new::<A>(), name, &self.user_root(), self)
-    }
+    { panic!("STUB: not implemented") }
 
     fn actor_of_args<A, Args>(
         &self,
@@ -556,14 +294,9 @@ impl ActorRefFactory for ActorSystem {
     where
         Args: ActorArgs,
         A: ActorFactoryArgs<Args>,
-    {
-        self.provider
-            .create_actor(Props::new_args::<A, _>(args), name, &self.user_root(), self)
-    }
+    { panic!("STUB: not implemented") }
 
-    fn stop(&self, actor: impl ActorReference) {
-        actor.sys_tell(SystemCmd::Stop.into());
-    }
+    fn stop(&self, actor: impl ActorReference) { panic!("STUB: not implemented") }
 }
 
 impl ActorRefFactory for &ActorSystem {
@@ -574,18 +307,12 @@ impl ActorRefFactory for &ActorSystem {
     ) -> Result<ActorRef<A::Msg>, CreateError>
     where
         A: Actor,
-    {
-        self.provider
-            .create_actor(props, name, &self.user_root(), self)
-    }
+    { panic!("STUB: not implemented") }
 
     fn actor_of<A>(&self, name: &str) -> Result<ActorRef<<A as Actor>::Msg>, CreateError>
     where
         A: ActorFactory,
-    {
-        self.provider
-            .create_actor(Props::new::<A>(), name, &self.user_root(), self)
-    }
+    { panic!("STUB: not implemented") }
 
     fn actor_of_args<A, Args>(
         &self,
@@ -595,34 +322,21 @@ impl ActorRefFactory for &ActorSystem {
     where
         Args: ActorArgs,
         A: ActorFactoryArgs<Args>,
-    {
-        self.provider
-            .create_actor(Props::new_args::<A, _>(args), name, &self.user_root(), self)
-    }
+    { panic!("STUB: not implemented") }
 
-    fn stop(&self, actor: impl ActorReference) {
-        actor.sys_tell(SystemCmd::Stop.into());
-    }
+    fn stop(&self, actor: impl ActorReference) { panic!("STUB: not implemented") }
 }
 
 impl TmpActorRefFactory for ActorSystem {
     fn tmp_actor_of_props<A>(&self, props: BoxActorProd<A>) -> Result<ActorRef<A::Msg>, CreateError>
     where
         A: Actor,
-    {
-        let name = format!("{}", rand::random::<u64>());
-        self.provider
-            .create_actor(props, &name, &self.temp_root(), self)
-    }
+    { panic!("STUB: not implemented") }
 
     fn tmp_actor_of<A>(&self) -> Result<ActorRef<<A as Actor>::Msg>, CreateError>
     where
         A: ActorFactory,
-    {
-        let name = format!("{}", rand::random::<u64>());
-        self.provider
-            .create_actor(Props::new::<A>(), &name, &self.temp_root(), self)
-    }
+    { panic!("STUB: not implemented") }
 
     fn tmp_actor_of_args<A, Args>(
         &self,
@@ -631,40 +345,13 @@ impl TmpActorRefFactory for ActorSystem {
     where
         Args: ActorArgs,
         A: ActorFactoryArgs<Args>,
-    {
-        let name = format!("{}", rand::random::<u64>());
-        self.provider.create_actor(
-            Props::new_args::<A, _>(args),
-            &name,
-            &self.temp_root(),
-            self,
-        )
-    }
+    { panic!("STUB: not implemented") }
 }
 
 impl ActorSelectionFactory for ActorSystem {
-    fn select(&self, path: &str) -> Result<ActorSelection, InvalidPath> {
-        let anchor = self.user_root();
-        let (anchor, path_str) = if path.starts_with('/') {
-            let anchor = self.user_root();
-            let anchor_path = format!("{}/", anchor.path());
-            let path = path.to_string().replace(&anchor_path, "");
-
-            (anchor, path)
-        } else {
-            (anchor, path.to_string())
-        };
-
-        ActorSelection::new(
-            anchor.clone(),
-            // self.dead_letters(),
-            path_str,
-        )
-    }
+    fn select(&self, path: &str) -> Result<ActorSelection, InvalidPath> { panic!("STUB: not implemented") }
 }
 
-// futures::task::Spawn::spawn requires &mut self so
-// we'll create a wrapper trait that requires only &self.
 pub trait Run {
     fn run<Fut>(&self, future: Fut) -> Result<RemoteHandle<<Fut as Future>::Output>, SpawnError>
     where
@@ -677,21 +364,11 @@ impl Run for ActorSystem {
     where
         Fut: Future + Send + 'static,
         <Fut as Future>::Output: Send,
-    {
-        self.exec.spawn_with_handle(future)
-    }
+    { panic!("STUB: not implemented") }
 }
 
 impl fmt::Debug for ActorSystem {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(
-            f,
-            "ActorSystem[Name: {}, Start Time: {}, Uptime: {} seconds]",
-            self.name(),
-            self.start_date(),
-            self.uptime()
-        )
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { panic!("STUB: not implemented") }
 }
 
 impl Timer for ActorSystem {
@@ -706,22 +383,7 @@ impl Timer for ActorSystem {
     where
         T: Message + Into<M>,
         M: Message,
-    {
-        let id = Uuid::new_v4();
-        let msg: M = msg.into();
-
-        let job = RepeatJob {
-            id,
-            send_at: Instant::now() + initial_delay,
-            interval,
-            receiver: receiver.into(),
-            sender,
-            msg: AnyMessage::new(msg, false),
-        };
-
-        let _ = self.timer.send(Job::Repeat(job));
-        id
-    }
+    { panic!("STUB: not implemented") }
 
     fn schedule_once<T, M>(
         &self,
@@ -733,21 +395,7 @@ impl Timer for ActorSystem {
     where
         T: Message + Into<M>,
         M: Message,
-    {
-        let id = Uuid::new_v4();
-        let msg: M = msg.into();
-
-        let job = OnceJob {
-            id,
-            send_at: Instant::now() + delay,
-            receiver: receiver.into(),
-            sender,
-            msg: AnyMessage::new(msg, true),
-        };
-
-        let _ = self.timer.send(Job::Once(job));
-        id
-    }
+    { panic!("STUB: not implemented") }
 
     fn schedule_at_time<T, M>(
         &self,
@@ -759,31 +407,11 @@ impl Timer for ActorSystem {
     where
         T: Message + Into<M>,
         M: Message,
-    {
-        let delay = std::cmp::max(time.timestamp() - Utc::now().timestamp(), 0_i64);
-        let delay = Duration::from_secs(delay as u64);
+    { panic!("STUB: not implemented") }
 
-        let id = Uuid::new_v4();
-        let msg: M = msg.into();
-
-        let job = OnceJob {
-            id,
-            send_at: Instant::now() + delay,
-            receiver: receiver.into(),
-            sender,
-            msg: AnyMessage::new(msg, true),
-        };
-
-        let _ = self.timer.send(Job::Once(job));
-        id
-    }
-
-    fn cancel_schedule(&self, id: Uuid) {
-        let _ = self.timer.send(Job::Cancel(id));
-    }
+    fn cancel_schedule(&self, id: Uuid) { panic!("STUB: not implemented") }
 }
 
-// helper functions
 #[allow(unused)]
 fn sys_actor_of_props<A>(
     prov: &Provider,
@@ -793,10 +421,7 @@ fn sys_actor_of_props<A>(
 ) -> Result<ActorRef<A::Msg>, SystemError>
 where
     A: Actor,
-{
-    prov.create_actor(props, name, &sys.sys_root(), sys)
-        .map_err(|_| SystemError::ModuleFailed(name.into()))
-}
+{ panic!("STUB: not implemented") }
 
 fn sys_actor_of<A>(
     prov: &Provider,
@@ -805,10 +430,7 @@ fn sys_actor_of<A>(
 ) -> Result<ActorRef<<A as Actor>::Msg>, SystemError>
 where
     A: ActorFactory,
-{
-    prov.create_actor(Props::new::<A>(), name, &sys.sys_root(), sys)
-        .map_err(|_| SystemError::ModuleFailed(name.into()))
-}
+{ panic!("STUB: not implemented") }
 
 #[allow(dead_code)]
 fn sys_actor_of_args<A, Args>(
@@ -820,37 +442,16 @@ fn sys_actor_of_args<A, Args>(
 where
     Args: ActorArgs,
     A: ActorFactoryArgs<Args>,
-{
-    prov.create_actor(Props::new_args::<A, _>(args), name, &sys.sys_root(), sys)
-        .map_err(|_| SystemError::ModuleFailed(name.into()))
-}
+{ panic!("STUB: not implemented") }
 
-fn sys_channels(prov: &Provider, sys: &ActorSystem) -> Result<SysChannels, SystemError> {
-    let sys_events = sys_actor_of::<EventsChannel>(prov, sys, "sys_events")?;
-    let dead_letters = sys_actor_of::<Channel<DeadLetter>>(prov, sys, "dead_letters")?;
-
-    // subscribe the dead_letters channel to actor terminated events
-    // so that any future subscribed actors that terminate are automatically
-    // unsubscribed from the dead_letters channel
-    // let msg = ChannelMsg::Subscribe(SysTopic::ActorTerminated.into(), dl.clone());
-    // es.tell(msg, None);
-
-    Ok(SysChannels {
-        sys_events,
-        dead_letters,
-    })
-}
+fn sys_channels(prov: &Provider, sys: &ActorSystem) -> Result<SysChannels, SystemError> { panic!("STUB: not implemented") }
 
 pub struct SystemSettings {
     pub msg_process_limit: u32,
 }
 
 impl<'a> From<&'a Config> for SystemSettings {
-    fn from(config: &Config) -> Self {
-        SystemSettings {
-            msg_process_limit: config.get_int("mailbox.msg_process_limit").unwrap() as u32,
-        }
-    }
+    fn from(config: &Config) -> Self { panic!("STUB: not implemented") }
 }
 
 struct ThreadPoolConfig {
@@ -859,23 +460,10 @@ struct ThreadPoolConfig {
 }
 
 impl<'a> From<&'a Config> for ThreadPoolConfig {
-    fn from(config: &Config) -> Self {
-        ThreadPoolConfig {
-            pool_size: config.get_int("dispatcher.pool_size").unwrap() as usize,
-            stack_size: config.get_int("dispatcher.stack_size").unwrap() as usize,
-        }
-    }
+    fn from(config: &Config) -> Self { panic!("STUB: not implemented") }
 }
 
-fn default_exec(cfg: &Config) -> ThreadPool {
-    let exec_cfg = ThreadPoolConfig::from(cfg);
-    ThreadPoolBuilder::new()
-        .pool_size(exec_cfg.pool_size)
-        .stack_size(exec_cfg.stack_size)
-        .name_prefix("pool-thread-#")
-        .create()
-        .unwrap()
-}
+fn default_exec(cfg: &Config) -> ThreadPool { panic!("STUB: not implemented") }
 
 #[derive(Clone)]
 pub struct SysActors {
@@ -899,52 +487,26 @@ struct ShutdownActor {
 }
 
 impl ActorFactoryArgs<Arc<Mutex<Option<oneshot::Sender<()>>>>> for ShutdownActor {
-    fn create_args(tx: Arc<Mutex<Option<oneshot::Sender<()>>>>) -> Self {
-        ShutdownActor::new(tx)
-    }
+    fn create_args(tx: Arc<Mutex<Option<oneshot::Sender<()>>>>) -> Self { panic!("STUB: not implemented") }
 }
 
 impl ShutdownActor {
-    fn new(tx: Arc<Mutex<Option<oneshot::Sender<()>>>>) -> Self {
-        ShutdownActor { tx }
-    }
+    fn new(tx: Arc<Mutex<Option<oneshot::Sender<()>>>>) -> Self { panic!("STUB: not implemented") }
 }
 
 impl Actor for ShutdownActor {
     type Msg = SystemEvent;
 
-    fn pre_start(&mut self, ctx: &Context<Self::Msg>) {
-        let sub = Subscribe {
-            topic: SysTopic::ActorTerminated.into(),
-            actor: Box::new(ctx.myself.clone()),
-        };
-        ctx.system.sys_events().tell(sub, None);
-
-        // todo this is prone to failing since there is no
-        // confirmation that ShutdownActor has subscribed to
-        // the ActorTerminated events yet.
-        // It may be that the user root actor is Sterminated
-        // before the subscription is complete.
-
-        // std::thread::sleep_ms(1000);
-        // send stop to all /user children
-        ctx.system.stop(ctx.system.user_root());
-    }
+    fn pre_start(&mut self, ctx: &Context<Self::Msg>) { panic!("STUB: not implemented") }
 
     fn sys_recv(
         &mut self,
         ctx: &Context<Self::Msg>,
         msg: SystemMsg,
         sender: Option<BasicActorRef>,
-    ) {
-        if let SystemMsg::Event(evt) = msg {
-            if let SystemEvent::ActorTerminated(terminated) = evt {
-                self.receive(ctx, terminated, sender);
-            }
-        }
-    }
+    ) { panic!("STUB: not implemented") }
 
-    fn recv(&mut self, _: &Context<Self::Msg>, _: Self::Msg, _: Option<BasicActorRef>) {}
+    fn recv(&mut self, _: &Context<Self::Msg>, _: Self::Msg, _: Option<BasicActorRef>) { panic!("STUB: not implemented") }
 }
 
 impl Receive<ActorTerminated> for ShutdownActor {
@@ -955,13 +517,5 @@ impl Receive<ActorTerminated> for ShutdownActor {
         ctx: &Context<Self::Msg>,
         msg: ActorTerminated,
         _sender: Option<BasicActorRef>,
-    ) {
-        if &msg.actor == ctx.system.user_root() {
-            if let Ok(ref mut tx) = self.tx.lock() {
-                if let Some(tx) = tx.take() {
-                    tx.send(()).unwrap();
-                }
-            }
-        }
-    }
+    ) { panic!("STUB: not implemented") }
 }

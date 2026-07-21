@@ -38,12 +38,7 @@ pub struct Dock<A: Actor> {
 }
 
 impl<A: Actor> Clone for Dock<A> {
-    fn clone(&self) -> Dock<A> {
-        Dock {
-            actor: self.actor.clone(),
-            cell: self.cell.clone(),
-        }
-    }
+    fn clone(&self) -> Dock<A> { panic!("STUB: not implemented") }
 }
 
 pub fn kernel<A>(
@@ -54,53 +49,7 @@ pub fn kernel<A>(
 ) -> Result<KernelRef, CreateError>
 where
     A: Actor + 'static,
-{
-    let (tx, mut rx) = channel::<KernelMsg>(1000); // todo config?
-    let kr = KernelRef { tx };
-
-    let mut asys = sys.clone();
-    let akr = kr.clone();
-    let actor = start_actor(&props)?;
-    let cell = cell.init(&kr);
-
-    let mut dock = Dock {
-        actor: Arc::new(Mutex::new(Some(actor))),
-        cell: cell.clone(),
-    };
-
-    let actor_ref = ActorRef::new(cell);
-
-    let f = async move {
-        while let Some(msg) = rx.next().await {
-            match msg {
-                KernelMsg::RunActor => {
-                    let ctx = Context {
-                        myself: actor_ref.clone(),
-                        system: asys.clone(),
-                        kernel: akr.clone(),
-                    };
-
-                    let _ = std::panic::catch_unwind(AssertUnwindSafe(|| {
-                        run_mailbox(&mailbox, ctx, &mut dock)
-                    })); //.unwrap();
-                }
-                KernelMsg::RestartActor => {
-                    restart_actor(&dock, actor_ref.clone().into(), &props, &asys);
-                }
-                KernelMsg::TerminateActor => {
-                    terminate_actor(&mailbox, actor_ref.clone().into(), &asys);
-                    break;
-                }
-                KernelMsg::Sys(s) => {
-                    asys = s;
-                }
-            }
-        }
-    };
-
-    sys.exec.spawn(f).unwrap();
-    Ok(kr)
-}
+{ panic!("STUB: not implemented") }
 
 fn restart_actor<A>(
     dock: &Dock<A>,
@@ -109,44 +58,14 @@ fn restart_actor<A>(
     sys: &ActorSystem,
 ) where
     A: Actor,
-{
-    let mut a = dock.actor.lock().unwrap();
-    match start_actor(props) {
-        Ok(actor) => {
-            *a = Some(actor);
-            actor_ref.sys_tell(SystemMsg::ActorInit);
-            sys.publish_event(ActorRestarted { actor: actor_ref }.into());
-        }
-        Err(_) => {
-            warn!(sys.log(), "Actor failed to restart: {:?}", actor_ref);
-        }
-    }
-}
+{ panic!("STUB: not implemented") }
 
 fn terminate_actor<Msg>(mbox: &Mailbox<Msg>, actor_ref: BasicActorRef, sys: &ActorSystem)
 where
     Msg: Message,
-{
-    sys.provider.unregister(actor_ref.path());
-    flush_to_deadletters(mbox, &actor_ref, sys);
-    sys.publish_event(
-        ActorTerminated {
-            actor: actor_ref.clone(),
-        }
-        .into(),
-    );
-
-    let parent = actor_ref.parent();
-    if !parent.is_root() {
-        parent.sys_tell(ActorTerminated { actor: actor_ref }.into());
-    }
-}
+{ panic!("STUB: not implemented") }
 
 fn start_actor<A>(props: &BoxActorProd<A>) -> Result<A, CreateError>
 where
     A: Actor,
-{
-    let actor = catch_unwind(|| props.produce()).map_err(|_| CreateError::Panicked)?;
-
-    Ok(actor)
-}
+{ panic!("STUB: not implemented") }

@@ -11,7 +11,6 @@ use std::fmt;
 
 use crate::validate::InvalidName;
 
-// Public riker::actor API (plus the pub data types in this file)
 pub use self::{
     actor_cell::Context,
     actor_ref::{
@@ -33,55 +32,39 @@ use crate::{system::SystemMsg, Message};
 #[allow(unused)]
 pub type MsgResult<T> = Result<(), MsgError<T>>;
 
-/// Internal message error when a message can't be added to an actor's mailbox
-#[doc(hidden)]
 #[derive(Clone)]
 pub struct MsgError<T> {
     pub msg: T,
 }
 
 impl<T> MsgError<T> {
-    pub fn new(msg: T) -> Self {
-        MsgError { msg }
-    }
+    pub fn new(msg: T) -> Self { panic!("STUB: not implemented") }
 }
 
 impl<T> fmt::Display for MsgError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str("The actor does not exist. It may have been terminated")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { panic!("STUB: not implemented") }
 }
 
 impl<T> fmt::Debug for MsgError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str(&self.to_string())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { panic!("STUB: not implemented") }
 }
 
-/// Error type when an `try_tell` fails on `Option<ActorRef<Msg>>`
 pub struct TryMsgError<T> {
     pub msg: T,
 }
 
 impl<T> TryMsgError<T> {
-    pub fn new(msg: T) -> Self {
-        TryMsgError { msg }
-    }
+    pub fn new(msg: T) -> Self { panic!("STUB: not implemented") }
 }
 
 impl<T> fmt::Display for TryMsgError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str("Option<ActorRef> is None")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { panic!("STUB: not implemented") }
 }
 
 impl<T> fmt::Debug for TryMsgError<T> {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str(&self.to_string())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { panic!("STUB: not implemented") }
 }
 
-/// Error type when an actor fails to start during `actor_of`.
 #[derive(Debug)]
 pub enum CreateError {
     Panicked,
@@ -91,200 +74,73 @@ pub enum CreateError {
 }
 
 impl fmt::Display for CreateError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        match *self {
-            Self::Panicked => {
-                f.write_str("Failed to create actor. Cause: Actor panicked while starting")
-            }
-            Self::System => f.write_str("Failed to create actor. Cause: System failure"),
-            Self::InvalidName(ref name) => f.write_str(&format!(
-                "Failed to create actor. Cause: Invalid actor name ({})",
-                name
-            )),
-            Self::AlreadyExists(ref path) => f.write_str(&format!(
-                "Failed to create actor. Cause: An actor at the same path already exists ({})",
-                path
-            )),
-        }
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { panic!("STUB: not implemented") }
 }
 
 impl From<InvalidName> for CreateError {
-    fn from(err: InvalidName) -> CreateError {
-        CreateError::InvalidName(err.name)
-    }
+    fn from(err: InvalidName) -> CreateError { panic!("STUB: not implemented") }
 }
 
-/// Error type when an actor fails to restart.
 pub struct RestartError;
 
 impl fmt::Display for RestartError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str("Failed to restart actor. Cause: Actor panicked while starting")
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { panic!("STUB: not implemented") }
 }
 
 impl fmt::Debug for RestartError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str(&self.to_string())
-    }
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result { panic!("STUB: not implemented") }
 }
 
 pub trait Actor: Send + 'static {
     type Msg: Message;
 
-    /// Invoked when an actor is being started by the system.
-    ///
-    /// Any initialization inherent to the actor's role should be
-    /// performed here.
-    ///
-    /// Panics in `pre_start` do not invoke the
-    /// supervision strategy and the actor will be terminated.
-    fn pre_start(&mut self, ctx: &Context<Self::Msg>) {}
+    fn pre_start(&mut self, ctx: &Context<Self::Msg>) { panic!("STUB: not implemented") }
 
-    /// Invoked after an actor has started.
-    ///
-    /// Any post initialization can be performed here, such as writing
-    /// to a log file, emmitting metrics.
-    ///
-    /// Panics in `post_start` follow the supervision strategy.
-    fn post_start(&mut self, ctx: &Context<Self::Msg>) {}
+    fn post_start(&mut self, ctx: &Context<Self::Msg>) { panic!("STUB: not implemented") }
 
-    /// Invoked after an actor has been stopped.
-    fn post_stop(&mut self) {}
+    fn post_stop(&mut self) { panic!("STUB: not implemented") }
 
-    /// Return a supervisor strategy that will be used when handling failed child actors.
-    fn supervisor_strategy(&self) -> Strategy {
-        Strategy::Restart
-    }
+    fn supervisor_strategy(&self) -> Strategy { panic!("STUB: not implemented") }
 
-    /// Invoked when an actor receives a system message
-    ///
-    /// It is guaranteed that only one message in the actor's mailbox is processed
-    /// at any one time, including `recv` and `sys_recv`.
-    fn sys_recv(&mut self, ctx: &Context<Self::Msg>, msg: SystemMsg, sender: Sender) {}
+    fn sys_recv(&mut self, ctx: &Context<Self::Msg>, msg: SystemMsg, sender: Sender) { panic!("STUB: not implemented") }
 
-    /// Invoked when an actor receives a message
-    ///
-    /// It is guaranteed that only one message in the actor's mailbox is processed
-    /// at any one time, including `recv` and `sys_recv`.
     fn recv(&mut self, ctx: &Context<Self::Msg>, msg: Self::Msg, sender: Sender);
 }
 
 impl<A: Actor + ?Sized> Actor for Box<A> {
     type Msg = A::Msg;
 
-    fn pre_start(&mut self, ctx: &Context<Self::Msg>) {
-        (**self).pre_start(ctx);
-    }
+    fn pre_start(&mut self, ctx: &Context<Self::Msg>) { panic!("STUB: not implemented") }
 
-    fn post_start(&mut self, ctx: &Context<Self::Msg>) {
-        (**self).post_start(ctx)
-    }
+    fn post_start(&mut self, ctx: &Context<Self::Msg>) { panic!("STUB: not implemented") }
 
-    fn post_stop(&mut self) {
-        (**self).post_stop()
-    }
+    fn post_stop(&mut self) { panic!("STUB: not implemented") }
 
     fn sys_recv(
         &mut self,
         ctx: &Context<Self::Msg>,
         msg: SystemMsg,
         sender: Option<BasicActorRef>,
-    ) {
-        (**self).sys_recv(ctx, msg, sender)
-    }
+    ) { panic!("STUB: not implemented") }
 
-    fn supervisor_strategy(&self) -> Strategy {
-        (**self).supervisor_strategy()
-    }
+    fn supervisor_strategy(&self) -> Strategy { panic!("STUB: not implemented") }
 
-    fn recv(&mut self, ctx: &Context<Self::Msg>, msg: Self::Msg, sender: Sender) {
-        (**self).recv(ctx, msg, sender)
-    }
+    fn recv(&mut self, ctx: &Context<Self::Msg>, msg: Self::Msg, sender: Sender) { panic!("STUB: not implemented") }
 }
 
-/// Receive and handle a specific message type
-///
-/// This trait is typically used in conjuction with the #[actor]
-/// attribute macro and implemented for each message type to receive.
-///
-/// # Examples
-///
-/// ```
-/// # use riker::actors::*;
-///
-/// #[derive(Clone, Debug)]
-/// pub struct Foo;
-/// #[derive(Clone, Debug)]
-/// pub struct Bar;
-/// #[actor(Foo, Bar)] // <-- set our actor to receive Foo and Bar types
-/// #[derive(Default)]
-/// struct MyActor;
-///
-/// impl Actor for MyActor {
-///     type Msg = MyActorMsg; // <-- MyActorMsg is provided for us
-///
-///     fn recv(&mut self,
-///                 ctx: &Context<Self::Msg>,
-///                 msg: Self::Msg,
-///                 sender: Sender) {
-///         self.receive(ctx, msg, sender); // <-- call the respective implementation
-///     }
-/// }
-///
-/// impl Receive<Foo> for MyActor {
-///     type Msg = MyActorMsg;
-///
-///     fn receive(&mut self,
-///                 ctx: &Context<Self::Msg>,
-///                 msg: Foo, // <-- receive Foo
-///                 sender: Sender) {
-///         println!("Received a Foo");
-///     }
-/// }
-///
-/// impl Receive<Bar> for MyActor {
-///     type Msg = MyActorMsg;
-///
-///     fn receive(&mut self,
-///                 ctx: &Context<Self::Msg>,
-///                 msg: Bar, // <-- receive Bar
-///                 sender: Sender) {
-///         println!("Received a Bar");
-///     }
-/// }
-///
-/// // main
-/// let sys = ActorSystem::new().unwrap();
-/// let actor = sys.actor_of::<MyActor>("my-actor").unwrap();
-///
-/// actor.tell(Foo, None);
-/// actor.tell(Bar, None);
-/// ```
 pub trait Receive<Msg: Message> {
     type Msg: Message;
 
-    /// Invoked when an actor receives a message
-    ///
-    /// It is guaranteed that only one message in the actor's mailbox is processed
-    /// at any one time, including `receive`, `other_receive` and `system_receive`.
     fn receive(&mut self, ctx: &Context<Self::Msg>, msg: Msg, sender: Sender);
 }
 
-/// The actor trait object
 pub type BoxActor<Msg> = Box<dyn Actor<Msg = Msg> + Send>;
 
-/// Supervision strategy
-///
-/// Returned in `Actor.supervision_strategy`
 pub enum Strategy {
-    /// Stop the child actor
+    
     Stop,
 
-    /// Attempt to restart the child actor
     Restart,
 
-    /// Escalate the failure to a parent
     Escalate,
 }

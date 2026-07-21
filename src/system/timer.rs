@@ -70,9 +70,7 @@ pub struct OnceJob {
 }
 
 impl OnceJob {
-    pub fn send(mut self) {
-        let _ = self.receiver.try_tell_any(&mut self.msg, self.sender);
-    }
+    pub fn send(mut self) { panic!("STUB: not implemented") }
 }
 
 pub struct RepeatJob {
@@ -85,14 +83,8 @@ pub struct RepeatJob {
 }
 
 impl RepeatJob {
-    pub fn send(&mut self) {
-        let _ = self
-            .receiver
-            .try_tell_any(&mut self.msg, self.sender.clone());
-    }
+    pub fn send(&mut self) { panic!("STUB: not implemented") }
 }
-
-// Default timer implementation
 
 pub struct BasicTimer {
     once_jobs: Vec<OnceJob>,
@@ -100,86 +92,17 @@ pub struct BasicTimer {
 }
 
 impl BasicTimer {
-    pub fn start(cfg: &Config) -> TimerRef {
-        let cfg = BasicTimerConfig::from(cfg);
+    pub fn start(cfg: &Config) -> TimerRef { panic!("STUB: not implemented") }
 
-        let mut process = BasicTimer {
-            once_jobs: Vec::new(),
-            repeat_jobs: Vec::new(),
-        };
+    pub fn execute_once_jobs(&mut self) { panic!("STUB: not implemented") }
 
-        let (tx, rx) = mpsc::channel();
-        thread::spawn(move || loop {
-            process.execute_once_jobs();
-            process.execute_repeat_jobs();
+    pub fn execute_repeat_jobs(&mut self) { panic!("STUB: not implemented") }
 
-            if let Ok(job) = rx.try_recv() {
-                match job {
-                    Job::Cancel(id) => process.cancel(&id),
-                    Job::Once(job) => process.schedule_once(job),
-                    Job::Repeat(job) => process.schedule_repeat(job),
-                }
-            }
+    pub fn cancel(&mut self, id: &Uuid) { panic!("STUB: not implemented") }
 
-            thread::sleep(Duration::from_millis(cfg.frequency_millis));
-        });
+    pub fn schedule_once(&mut self, job: OnceJob) { panic!("STUB: not implemented") }
 
-        tx
-    }
-
-    pub fn execute_once_jobs(&mut self) {
-        let (send, keep): (Vec<OnceJob>, Vec<OnceJob>) = self
-            .once_jobs
-            .drain(..)
-            .partition(|j| Instant::now() >= j.send_at);
-
-        // send those messages where the 'send_at' time has been reached or elapsed
-        for job in send {
-            job.send();
-        }
-
-        // for those messages that are not to be sent yet, just put them back on the vec
-        for job in keep {
-            self.once_jobs.push(job);
-        }
-    }
-
-    pub fn execute_repeat_jobs(&mut self) {
-        for job in self.repeat_jobs.iter_mut() {
-            if Instant::now() >= job.send_at {
-                job.send_at = Instant::now() + job.interval;
-                job.send();
-            }
-        }
-    }
-
-    pub fn cancel(&mut self, id: &Uuid) {
-        // slightly sub optimal way of canceling because we don't know the job type
-        // so need to do the remove on both vecs
-
-        if let Some(pos) = self.once_jobs.iter().position(|job| &job.id == id) {
-            self.once_jobs.remove(pos);
-        }
-
-        if let Some(pos) = self.repeat_jobs.iter().position(|job| &job.id == id) {
-            self.repeat_jobs.remove(pos);
-        }
-    }
-
-    pub fn schedule_once(&mut self, job: OnceJob) {
-        if Instant::now() >= job.send_at {
-            job.send();
-        } else {
-            self.once_jobs.push(job);
-        }
-    }
-
-    pub fn schedule_repeat(&mut self, mut job: RepeatJob) {
-        if Instant::now() >= job.send_at {
-            job.send();
-        }
-        self.repeat_jobs.push(job);
-    }
+    pub fn schedule_repeat(&mut self, mut job: RepeatJob) { panic!("STUB: not implemented") }
 }
 
 struct BasicTimerConfig {
@@ -187,9 +110,5 @@ struct BasicTimerConfig {
 }
 
 impl<'a> From<&'a Config> for BasicTimerConfig {
-    fn from(config: &Config) -> Self {
-        BasicTimerConfig {
-            frequency_millis: config.get_int("scheduler.frequency_millis").unwrap() as u64,
-        }
-    }
+    fn from(config: &Config) -> Self { panic!("STUB: not implemented") }
 }
